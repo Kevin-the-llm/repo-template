@@ -21,8 +21,12 @@ String _wordsOnScreen() {
 /// Fails with [reason]. A release build of the website drops the words of an
 /// error, so test_driver/integration_test.dart gets them separately.
 Never _failWith(String reason) {
-  IntegrationTestWidgetsFlutterBinding.instance.reportData = {'reason': reason};
+  _report(reason);
   fail(reason);
+}
+
+void _report(String? reason) {
+  IntegrationTestWidgetsFlutterBinding.instance.reportData = {'reason': reason};
 }
 
 /// Waits until [finder] finds something, and fails with its name if it never
@@ -30,6 +34,8 @@ Never _failWith(String reason) {
 Future<void> _waitFor(WidgetTester tester, Finder finder) async {
   const timeout = Duration(seconds: 60);
   final deadline = DateTime.now().add(timeout);
+  // Another error can come before the wait or right after it.
+  _report('An error around the wait for this: $finder');
   while (finder.evaluate().isEmpty) {
     if (DateTime.now().isAfter(deadline)) {
       _failWith(
@@ -53,5 +59,6 @@ void main() {
 
   testWidgets('a person opens the app', (tester) async {
     await _openApp(tester);
+    _report(null);
   }, timeout: const Timeout(Duration(minutes: 10)));
 }
