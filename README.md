@@ -11,7 +11,7 @@ The shared parts live in
 1. Click **Use this template** and make the repo in `kevin-the-llm`. Its name
    becomes the name of the images and the APK, so use lower case.
 2. Clone it and run `./setup.sh kevin-the-llm/NEW-REPO` once, as an admin. It
-   applies the repo settings and both rulesets, and lists missing secrets.
+   applies the repo settings and the rulesets, and lists missing secrets.
 3. Add the missing secrets, and install the merge, security and release bots
    on the repo.
 4. Give the app its own name with
@@ -51,7 +51,8 @@ Keep the job ids as they are, or the check names stop matching the rulesets in
 `.github/rulesets/`.
 
 The release bot's own pull requests skip every check. The rulesets let that bot
-(app id 6191379), and no one else, merge without them.
+(app id 6191379), and no one else, merge without them. Only that bot can push to
+its `release-please--` branches, so no one can slip code into such a merge.
 
 ## Releases
 
