@@ -12,8 +12,9 @@ The shared parts live in
    becomes the name of the images and the APK, so use lower case.
 2. Clone it and run `./setup.sh kevin-the-llm/NEW-REPO` once, as an admin. It
    applies the repo settings and the rulesets, and lists missing secrets.
-3. Add the missing secrets, and install the merge, security and release bots
-   on the repo.
+3. Add the missing secrets. An organization secret may only need the new repo
+   added to its repository list. Install the merge, security and release bots
+   on the repo. After step 2 nothing merges without them.
 4. Give the app its own name with
    `scripts/rename-app.sh kevincalendar "Kevin Calendar"`. The id becomes the
    Android application id, which can't change after the first release.
@@ -71,6 +72,10 @@ merges it at once. The first release is 0.1.0. Then `release.yml`:
 F-Droid offers the app only once `fdroid` knows it: add the repo to
 `source_repositories` in its `scripts/fetch-apks.sh`, and add a
 `metadata/<application id>.yml`.
+
+A release takes about 12 minutes. What merges in the meantime ships in the next
+one. If it changes a workflow file, GitHub may refuse to create the release
+that is running (HTTP 403), and the next push to `main` makes it instead.
 
 The release workflows do nothing in this repo while it is marked as a
 template, or in a new repo while `VERSION` is 0.0.0.
