@@ -25,6 +25,8 @@ Never _failWith(String reason) {
   fail(reason);
 }
 
+/// Gives test_driver/integration_test.dart the [reason] to print if the run fails.
+/// Null clears it, so a run that passes prints nothing.
 void _report(String? reason) {
   IntegrationTestWidgetsFlutterBinding.instance.reportData = {'reason': reason};
 }
