@@ -18,19 +18,40 @@ The shared parts live in
 4. Give the app its own name with
    `scripts/rename-app.sh kevincalendar "Kevin Calendar"`. The id becomes the
    Android application id, which can't change after the first release.
-5. Fill in `project_context` in the two Claude review workflows, and replace
+5. Add the app's id to the lists in
+   [kevin-shared-login](https://github.com/kevin-the-llm/kevin-shared-login).
+   Its README says where. Then pin the new commit in `app/pubspec.yaml`. Until
+   then the app has its own sign-in and doesn't share it.
+6. Fill in `project_context` in the two Claude review workflows, and replace
    this README and the launcher icons.
 
 ## Where the code goes
 
-The app opens on an empty first screen, and the server only answers its health
-check. Everything around them is real: it builds, passes its tests and ships.
+The app opens on Kevin's sign-in screen and then on an empty first screen, and
+the server only answers its health check. Everything around them is real: it builds, passes its tests and ships.
 
 | Path | What |
 | --- | --- |
 | `app/` | The Flutter app, for Android and the web. The release APK is built unsigned, and `scripts/build-apk.sh` signs it |
 | `server/` | The Python server, its `requirements.txt`, `requirements-dev.txt` and `tests/` |
 | `web/` | The image that serves the app's web build, built from the repo root |
+
+The sign-in screen and the login come from the `sign_in` package of
+kevin-shared-login. On Android, somebody who is signed in to another Kevin app
+is signed in here too. `signInSettings` in `app/lib/ui/app.dart` says what the
+sign-in has to know about the app. Once Kevin's server lists the app's own
+server, set `serviceName` there. The app's screens then call it through the
+`KevinSession` that `SignInGate` hands them.
+
+The web image passes sign-in calls at `/kevin/api/auth/` to Kevin's chat server:
+
+| Variable | Meaning |
+| --- | --- |
+| `KEVIN_CHAT_URL` | The chat server, default `http://librechat:3080`. The image doesn't start when that name can't be found |
+| `KEVIN_INGRESS_NETWORK` | Where the ingress's requests come from, default `10.0.0.0/8`. Only from there is `X-Real-IP` believed, which keeps the limit on sign-in tries per person |
+
+The image writes its nginx config at start, so `/etc/nginx/conf.d` must be
+writable.
 
 A repo that needs no server or website can delete that folder. Its checks then
 pass with a message.
@@ -52,7 +73,7 @@ pass with a message.
 
 Both QA checks run the steps in `app/integration_test/qa_test.dart`. A pull
 request that adds a screen adds a step for it there. Nothing starts the server
-for them yet, because the app does not use it.
+for them yet, so they go past sign-in with the demo.
 
 Keep the job ids as they are, or the check names stop matching the rulesets in
 `.github/rulesets/`.

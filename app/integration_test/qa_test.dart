@@ -49,18 +49,34 @@ Future<void> _waitFor(WidgetTester tester, Finder finder) async {
   }
 }
 
-/// Starts the app and waits for its first screen.
+/// Starts the app and waits for the sign-in screen.
 Future<void> _openApp(WidgetTester tester) async {
-  app.main();
+  await app.main();
+  await _waitFor(tester, find.widgetWithText(TextField, 'Password'));
+}
+
+/// Goes past sign-in with the demo, because no server runs during this test.
+Future<void> _openDemo(WidgetTester tester) async {
+  final demoButton = find.textContaining('Try the demo');
+  await tester.ensureVisible(demoButton);
+  await tester.tap(demoButton);
   await _waitFor(tester, find.widgetWithText(AppBar, appTitle));
   await _waitFor(tester, find.text('Nothing here yet.'));
+}
+
+/// Signs out, which goes back to the sign-in screen.
+Future<void> _signOut(WidgetTester tester) async {
+  await tester.tap(find.text('Sign out'));
+  await _waitFor(tester, find.widgetWithText(TextField, 'Password'));
 }
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('a person opens the app', (tester) async {
+  testWidgets('a person opens the app, looks at the demo and signs out', (tester) async {
     await _openApp(tester);
+    await _openDemo(tester);
+    await _signOut(tester);
     _report(null);
   }, timeout: const Timeout(Duration(minutes: 10)));
 }
