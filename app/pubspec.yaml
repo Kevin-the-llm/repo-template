@@ -11,6 +11,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # The sign-in screen, and one login for all the Kevin apps on a phone.
+  kevin_sign_in:
+    git:
+      url: https://github.com/kevin-the-llm/kevin-shared-login
+      path: sign_in
+      ref: 697f534765dbe7823a99a89595c79af3ad6de2a2
   material_ui: ^1.1.0
 
 dev_dependencies:

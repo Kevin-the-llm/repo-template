@@ -1,5 +1,5 @@
 package io.github.kevin_the_llm.kevintemplate
 
-import io.flutter.embedding.android.FlutterActivity
+import io.github.kevin_the_llm.signin.KevinActivity
 
-class MainActivity : FlutterActivity()
+class MainActivity : KevinActivity()

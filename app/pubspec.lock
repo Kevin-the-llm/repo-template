@@ -111,6 +111,24 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.20.3"
+  kevin_shared_login:
+    dependency: transitive
+    description:
+      path: plugin
+      ref: "697f534765dbe7823a99a89595c79af3ad6de2a2"
+      resolved-ref: "697f534765dbe7823a99a89595c79af3ad6de2a2"
+      url: "https://github.com/kevin-the-llm/kevin-shared-login"
+    source: git
+    version: "0.1.0"
+  kevin_sign_in:
+    dependency: "direct main"
+    description:
+      path: sign_in
+      ref: "697f534765dbe7823a99a89595c79af3ad6de2a2"
+      resolved-ref: "697f534765dbe7823a99a89595c79af3ad6de2a2"
+      url: "https://github.com/kevin-the-llm/kevin-shared-login"
+    source: git
+    version: "0.1.0"
   leak_tracker:
     dependency: transitive
     description:
@@ -302,4 +320,4 @@ packages:
     version: "3.2.0"
 sdks:
   dart: ">=3.14.0 <4.0.0"
-  flutter: ">=3.47.0"
+  flutter: ">=3.50.0"
